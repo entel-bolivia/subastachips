@@ -390,58 +390,124 @@
     .sim-card-physical {
       position: relative;
       width: min(100%, 450px);
-      min-height: 268px;
-      background: linear-gradient(155deg, #5E35B1 0%, #4A239E 52%, #3B1A82 100%);
+      min-height: 274px;
+      background: linear-gradient(155deg, #5B2CA0 0%, #4A1E8A 52%, #3A1473 100%);
       border-radius: 18px;
-      padding: 20px 22px 18px;
+      padding: 18px 20px 16px;
       color: #FFFFFF;
       box-shadow:
-        0 18px 34px rgba(59, 26, 130, 0.34),
+        0 18px 34px rgba(58, 20, 115, 0.36),
         inset 0 1px 1px rgba(255, 255, 255, 0.28);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 12px;
       overflow: hidden;
-      transition: transform 0.25s ease, background 0.25s ease;
+      transition: transform 0.25s ease;
     }
 
     .sim-card-physical::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 22% 38%, rgba(167, 139, 250, 0.24) 0%, transparent 55%);
+      background: radial-gradient(circle at 22% 35%, rgba(167, 139, 250, 0.22) 0%, transparent 58%);
       pointer-events: none;
     }
 
-    /* Subtle category tints while preserving authentic violet/lilac SIM identity */
-    .sim-card-physical.tier-ORO {
-      background: linear-gradient(155deg, #6D28D9 0%, #5B21B6 55%, #7C2D12 100%);
-      box-shadow: 0 18px 36px rgba(124, 45, 18, 0.32);
-    }
-
-    .sim-card-physical.tier-PLATA {
-      background: linear-gradient(155deg, #6366F1 0%, #4338CA 55%, #3730A3 100%);
-    }
-
-    .sim-card-physical.tier-ESPECIAL {
-      background: linear-gradient(155deg, #7E22CE 0%, #581C87 55%, #4C1D95 100%);
-    }
-
-    .sim-top-row {
+    /* Upper body: left SIM punch-out + right brand & tagline (matches real card layout) */
+    .sim-upper-body {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       position: relative;
       z-index: 1;
+      padding-top: 4px;
+    }
+
+    /* White punch-out SIM frame on the left with copper/gold metallic EMV contacts & vertical 'entel' */
+    .sim-punchout-frame {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+      padding: 8px 10px 8px 12px;
+      border-radius: 13px;
+      clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), inset 0 0 0 2px #4A1E8A;
+      flex-shrink: 0;
+    }
+
+    .sim-inner-violet-well {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #4A1E8A;
+      padding: 6px 8px;
+      border-radius: 9px;
+      clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+    }
+
+    /* Authentic Copper / Gold Metallic EMV Contact Chip */
+    .emv-chip {
+      width: 58px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 34%, #D97706 68%, #B45309 100%);
+      border: 1.5px solid #78350F;
+      position: relative;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.8),
+        inset 0 -1px 2px rgba(120, 53, 15, 0.6),
+        0 2px 5px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    .emv-chip::before {
+      content: '';
+      position: absolute;
+      inset: 7px 14px;
+      border: 1.5px solid rgba(120, 53, 15, 0.68);
+      border-radius: 4px;
+    }
+
+    .emv-chip::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1.5px;
+      background: rgba(120, 53, 15, 0.68);
+      box-shadow: 0 -9px 0 rgba(120, 53, 15, 0.58), 0 9px 0 rgba(120, 53, 15, 0.58);
+    }
+
+    .sim-vertical-brand {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .sim-brand-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex: 1;
     }
 
     .sim-carrier-logo {
       font-weight: 800;
-      font-size: 2.15rem;
+      font-size: 2.45rem;
       letter-spacing: -0.04em;
       color: #FFFFFF;
-      line-height: 1;
+      line-height: 0.95;
       text-transform: lowercase;
     }
 
@@ -452,17 +518,17 @@
     }
 
     .sim-tagline-text {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       line-height: 1.12;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.95);
+      color: rgba(255, 255, 255, 0.96);
       text-align: right;
     }
 
     .sim-speech-bubble {
       background: #FF6B00;
       color: #FFFFFF;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 800;
       line-height: 1.08;
       padding: 6px 10px;
@@ -481,123 +547,85 @@
       border-color: #FF6B00 transparent transparent transparent;
     }
 
-    .sim-middle-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 10px 0 12px;
+    /* Full-width bottom white strip with 8-digit number & editable vertical date */
+    .sim-bottom-strip {
       position: relative;
       z-index: 1;
-    }
-
-    /* White punch-out SIM frame with vertical 'entel' label and gold USIM contacts */
-    .sim-punchout-frame {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.94);
-      padding: 7px 9px 7px 11px;
-      border-radius: 13px;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-      flex-shrink: 0;
-    }
-
-    .emv-chip {
-      width: 58px;
-      height: 44px;
-      flex-shrink: 0;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 28%, #D8B4FE 62%, #C084FC 100%);
-      border: 1.5px solid #6B21A8;
-      position: relative;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85), 0 2px 4px rgba(0, 0, 0, 0.2);
-      overflow: hidden;
-    }
-
-    .emv-chip::before {
-      content: '';
-      position: absolute;
-      inset: 7px 14px;
-      border: 1.5px solid rgba(88, 28, 135, 0.65);
-      border-radius: 4px;
-    }
-
-    .emv-chip::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 1.5px;
-      background: rgba(88, 28, 135, 0.65);
-      box-shadow: 0 -9px 0 rgba(88, 28, 135, 0.55), 0 9px 0 rgba(88, 28, 135, 0.55);
-    }
-
-    .sim-vertical-brand {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-weight: 800;
-      font-size: 0.98rem;
-      letter-spacing: -0.02em;
-      color: #4A239E;
-      line-height: 1;
-      user-select: none;
-    }
-
-    .sim-number-plate {
-      flex: 1;
+      width: 100%;
       background: #FFFFFF;
       border-radius: 12px;
-      padding: 8px 12px;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.14);
+      padding: 8px 14px;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sim-number-box {
+      width: 84%;
+      border-left: 2px solid #2E1065;
+      border-bottom: 2px solid #2E1065;
+      border-right: 2px solid #2E1065;
+      padding: 2px 10px 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
 
-    .sim-number-box {
+    .sim-big-digits {
       flex: 1;
-      border: 1.5px solid #3B1A82;
-      padding: 4px 8px;
       text-align: center;
+      font-family: 'Arial Narrow', 'Segoe UI', 'Consolas', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #5B2C83;
+      line-height: 1.02;
     }
 
-    .sim-big-digits {
-      font-family: 'Arial Narrow', 'Segoe UI', 'Consolas', sans-serif;
-      font-size: clamp(1.7rem, 3.6vw, 2.45rem);
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      color: #5B21B6;
-      line-height: 1.05;
+    .sim-expiry-wrap {
+      display: flex;
+      align-items: center;
+      border-left: 1.5px solid #2E1065;
+      padding-left: 6px;
+      height: 100%;
     }
 
     .sim-expiry-tag {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
       font-family: 'Consolas', monospace;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      color: #334155;
+      color: #1E293B;
       letter-spacing: 0.03em;
-      padding-left: 2px;
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 4px;
     }
 
-    .sim-bottom-row {
+    .sim-expiry-tag:hover {
+      background: #F1F5F9;
+      color: #5B2C83;
+    }
+
+    .sim-date-editor-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.72rem;
-      position: relative;
-      z-index: 1;
-      opacity: 0.92;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
     }
 
-    .sim-iccid {
+    .sim-date-editor-bar input {
+      width: 112px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
       font-family: 'Consolas', monospace;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      text-align: center;
     }
 
     .price-strip {
@@ -927,6 +955,7 @@
     </div>
 
     <div class="top-actions">
+      <button class="btn-secondary" onclick="openModal('modal-categories')">🏷️ Categorías</button>
       <button class="btn-secondary" onclick="openModal('modal-supabase')">☁️ Base Supabase</button>
       <button class="btn-secondary" onclick="openModal('modal-audio')">🔊 Voces y Sonidos</button>
       <button class="btn-secondary" onclick="openModal('modal-qr-config')">📱 Mi QR Pago</button>
@@ -981,31 +1010,36 @@
 
       <div class="sim-stage-wrapper">
         <div id="sim-card-visual" class="sim-card-physical tier-NORMAL">
-          <div class="sim-top-row">
-            <div class="sim-carrier-logo">entel</div>
-            <div class="sim-tagline-block">
-              <div class="sim-tagline-text">Compartir tus<br>momentos</div>
-              <div class="sim-speech-bubble">NOS<br>conecta</div>
-            </div>
-          </div>
-
-          <div class="sim-middle-row">
+          <div class="sim-upper-body">
             <div class="sim-punchout-frame" title="Chip USIM entel">
-              <div class="emv-chip"></div>
-              <span class="sim-vertical-brand">entel</span>
-            </div>
-            <div class="sim-number-plate">
-              <div class="sim-number-box">
-                <div id="stage-number" class="sim-big-digits">--------</div>
+              <div class="sim-inner-violet-well">
+                <div class="emv-chip"></div>
+                <span class="sim-vertical-brand">entel</span>
               </div>
-              <span class="sim-expiry-tag">27/03/27</span>
+            </div>
+
+            <div class="sim-brand-right">
+              <div class="sim-carrier-logo">entel</div>
+              <div class="sim-tagline-block">
+                <div class="sim-tagline-text">Compartir tus<br>momentos</div>
+                <div class="sim-speech-bubble">NOS<br>conecta</div>
+              </div>
             </div>
           </div>
 
-          <div class="sim-bottom-row">
-            <span id="sim-iccid-text" class="sim-iccid">ICCID: 895910126000000000F</span>
-            <span style="font-weight:700; letter-spacing:0.04em;">USIM • LÍNEA ENTEL</span>
+          <div class="sim-bottom-strip">
+            <div class="sim-number-box">
+              <div id="stage-number" class="sim-big-digits">--------</div>
+              <div class="sim-expiry-wrap">
+                <span id="sim-expiry-display" class="sim-expiry-tag" title="Haz clic para editar fecha" onclick="focusSimDateInput()">27/03/27</span>
+              </div>
+            </div>
           </div>
+        </div>
+
+        <div class="sim-date-editor-bar">
+          <span>📅 Fecha impresa en tarjeta:</span>
+          <input type="text" id="sim-date-input" value="27/03/27" maxlength="12" oninput="updateSimExpiryDate(this.value)" placeholder="DD/MM/AA" />
         </div>
 
         <div class="price-strip">
@@ -1293,6 +1327,40 @@ alter publication supabase_realtime add table public.subasta_estado;</div>
     </div>
   </div>
 
+    <!-- MODAL: ASSIGN CATEGORY TO SELECTED CHIPS -->
+  <div id="modal-categories" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🏷️ Asignar Categoría a Chips Seleccionados</h3>
+        <button class="btn-outline" onclick="closeModal('modal-categories')">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted);">
+        Selecciona uno o varios chips (o pega una lista de 8 dígitos) y asígnales la categoría que desees:
+      </p>
+
+      <div style="display:grid; grid-template-columns: 1fr auto; gap:8px; align-items:center;">
+        <select id="cat-target-tier">
+          <option value="NORMAL">NORMAL — Base 10 Bs</option>
+          <option value="ESPECIAL">ESPECIAL — Base 15 Bs</option>
+          <option value="PLATA">PLATA — Base 30 Bs</option>
+          <option value="ORO">ORO — Base 50 Bs</option>
+        </select>
+        <button class="btn-primary" onclick="applySelectedCategory()">✓ Aplicar Categoría</button>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="text" id="cat-search-filter" placeholder="Filtrar chips..." style="flex:1; min-width:160px;" oninput="renderCategoryChecklist()" />
+        <button class="btn-outline" onclick="toggleAllCatChecks(true)">Marcar visibles</button>
+        <button class="btn-outline" onclick="toggleAllCatChecks(false)">Desmarcar</button>
+      </div>
+
+      <div id="category-checklist" class="checklist-box"></div>
+
+      <label style="font-size:0.82rem; font-weight:700;">O pegar números específicos a cambiar de categoría:</label>
+      <textarea id="paste-cat-textarea" rows="2" placeholder="Ej. 57839961 57850343"></textarea>
+    </div>
+  </div>
+
   <div id="toast-container" class="toast-container"></div>
 
   <script>
@@ -1372,6 +1440,7 @@ alter publication supabase_realtime add table public.subasta_estado;</div>
         totalCollected: 0,
         qrImage: '',
         qrNote: '',
+        simExpiryDate: '27/03/27',
         pendingPayments: [],
       };
     }
@@ -2267,8 +2336,109 @@ alter publication supabase_realtime add table public.subasta_estado;</div>
       showToast(`Eliminados ${beforeLen - state.items.length} chip(s)`);
     }
 
+    const TIER_META = {
+      NORMAL: { tier: 'NORMAL', basePrice: 10, label: 'NORMAL • 10 BS', badgeClass: 'badge-normal' },
+      ESPECIAL: { tier: 'ESPECIAL', basePrice: 15, label: 'ESPECIAL • 15 BS', badgeClass: 'badge-especial' },
+      PLATA: { tier: 'PLATA', basePrice: 30, label: 'PLATA • 30 BS', badgeClass: 'badge-plata' },
+      ORO: { tier: 'ORO', basePrice: 50, label: 'ORO • 50 BS', badgeClass: 'badge-oro' },
+    };
+
+    function getTierMeta(tierOrNumber) {
+      if (TIER_META[tierOrNumber]) return TIER_META[tierOrNumber];
+      return classifyNumber(tierOrNumber);
+    }
+
+    function updateSimExpiryDate(val) {
+      const clean = String(val || '').trim() || '27/03/27';
+      state.simExpiryDate = clean;
+      const disp = document.getElementById('sim-expiry-display');
+      if (disp) disp.textContent = clean;
+      saveStateLocally();
+    }
+
+    function focusSimDateInput() {
+      const inp = document.getElementById('sim-date-input');
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    }
+
+    function renderCategoryChecklist() {
+      const box = document.getElementById('category-checklist');
+      const q = (document.getElementById('cat-search-filter').value || '').trim();
+      const filtered = state.items.filter((x) => !q || x.number.includes(q));
+      box.innerHTML = filtered
+        .map((item) => {
+          const meta = getTierMeta(item.tier);
+          return `
+            <label class="check-chip" style="justify-content:space-between;">
+              <span style="display:flex; align-items:center; gap:5px;">
+                <input type="checkbox" class="cat-checkbox" value="${item.number}" />
+                <span>${item.number}</span>
+              </span>
+              <span class="badge ${meta.badgeClass}" style="font-size:0.62rem; padding:1px 5px;">${item.tier}</span>
+            </label>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleAllCatChecks(checked) {
+      document.querySelectorAll('.cat-checkbox').forEach((cb) => (cb.checked = checked));
+    }
+
+    async function applySelectedCategory() {
+      const targetTier = document.getElementById('cat-target-tier').value;
+      const meta = TIER_META[targetTier] || TIER_META.NORMAL;
+      const checkedNums = Array.from(document.querySelectorAll('.cat-checkbox:checked')).map((cb) => cb.value);
+      const pastedNums = document.getElementById('paste-cat-textarea').value.match(/\b\d{8}\b/g) || [];
+      const targetSet = new Set([...checkedNums, ...pastedNums]);
+
+      if (!targetSet.size) {
+        showToast('Marca al menos un chip o pega una lista');
+        return;
+      }
+
+      const updatedRows = [];
+      for (const item of state.items) {
+        if (targetSet.has(item.number)) {
+          item.tier = meta.tier;
+          item.basePrice = meta.basePrice;
+          updatedRows.push(item);
+        }
+      }
+
+      const activeItem = getActiveItem();
+      if (activeItem && targetSet.has(activeItem.number) && !state.currentLeader) {
+        state.currentBid = activeItem.basePrice;
+        document.getElementById('final-amount-input').value = activeItem.basePrice;
+      }
+
+      if (supabaseClient && updatedRows.length > 0) {
+        const payload = updatedRows.map((it) => ({
+          number: it.number,
+          tier: it.tier,
+          base_price: it.basePrice,
+          status: it.status,
+          winner: it.winner || '',
+          sold_price: it.soldPrice || 0,
+          updated_at: new Date().toISOString(),
+        }));
+        await supabaseClient.from('subasta_chips').upsert(payload, { onConflict: 'number' });
+        await syncStageToSupabase();
+      }
+
+      document.getElementById('paste-cat-textarea').value = '';
+      saveStateLocally();
+      renderAll();
+      renderCategoryChecklist();
+      showToast(`${updatedRows.length} chip(s) asignados a ${meta.tier} (${meta.basePrice} Bs)`);
+    }
+
     // Modal Helpers
     function openModal(id) {
+      if (id === 'modal-categories') renderCategoryChecklist();
       if (id === 'modal-delete') renderDeleteChecklist();
       if (id === 'modal-audio') {
         document.getElementById('voice-enabled-chk').checked = audioPrefs.voiceEnabled;
@@ -2327,7 +2497,7 @@ alter publication supabase_realtime add table public.subasta_estado;</div>
 
       listEl.innerHTML = filtered
         .map((item) => {
-          const cls = classifyNumber(item.number);
+          const cls = getTierMeta(item.tier);
           const isActive = item.number === state.activeNumber;
           const stLabel = item.status === 'disponible' ? 'Disponible' : item.status === 'en_pago' ? 'En Pago' : 'Vendido';
           return `
@@ -2347,16 +2517,20 @@ alter publication supabase_realtime add table public.subasta_estado;</div>
       const item = getActiveItem();
       const simCard = document.getElementById('sim-card-visual');
       const numEl = document.getElementById('stage-number');
-      const iccidEl = document.getElementById('sim-iccid-text');
       const badgeEl = document.getElementById('stage-tier-badge');
       const baseEl = document.getElementById('stage-base');
       const curEl = document.getElementById('stage-current');
       const leaderEl = document.getElementById('leader-display');
+      const expEl = document.getElementById('sim-expiry-display');
+      const expInp = document.getElementById('sim-date-input');
+
+      const savedDate = state.simExpiryDate || '27/03/27';
+      if (expEl) expEl.textContent = savedDate;
+      if (expInp && document.activeElement !== expInp) expInp.value = savedDate;
 
       if (!item) {
         simCard.className = 'sim-card-physical tier-NORMAL';
         numEl.textContent = '--------';
-        iccidEl.textContent = 'ICCID: 895910126000000000F';
         badgeEl.className = 'badge badge-normal';
         badgeEl.textContent = 'SIN CHIP';
         baseEl.textContent = '0 Bs';
@@ -2365,10 +2539,9 @@ alter publication supabase_realtime add table public.subasta_estado;</div>
         return;
       }
 
-      const cls = classifyNumber(item.number);
+      const cls = getTierMeta(item.tier);
       simCard.className = `sim-card-physical tier-${item.tier}`;
       numEl.textContent = item.number;
-      iccidEl.textContent = `ICCID: 895910126${item.number}F`;
       badgeEl.className = `badge ${cls.badgeClass}`;
       badgeEl.textContent = cls.label;
       baseEl.textContent = `${item.basePrice} Bs`;
